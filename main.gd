@@ -42,6 +42,7 @@ func add_kill():
 		high_score = kills
 		$CanvasLayer/HighLabel.text = "Best: " + str(high_score)
 		save_high_score()
+		$Timer.wait_time = max(0.25,1.5 - kills * 0.06)
 
 func load_high_score():
 	if FileAccess.file_exists("user://save.txt"):
@@ -52,3 +53,9 @@ func load_high_score():
 func save_high_score():
 	var f = FileAccess.open("user://save.txt", FileAccess.WRITE)
 	f.store_string(str(high_score))
+
+func shake():
+	var tween = create_tween()
+	for i in 4:
+		tween.tween_property($Camera2D,"offset",Vector2(randf_range(-6,6),randf_range(-6,6)),0.03)
+		tween.tween_property($Camera2D,"offset",Vector2.ZERO,0.03)

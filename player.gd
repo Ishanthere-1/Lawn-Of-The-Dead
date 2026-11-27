@@ -8,6 +8,7 @@ var can_jump = true
 var coins = 0
 @onready var start_scale = scale
 
+@warning_ignore("unused_parameter")
 func _physics_process(delta):
 	var direction = Input.get_vector("ui_left","ui_right","ui_up","ui_down")
 	if Input.is_key_pressed(KEY_A):
@@ -27,6 +28,10 @@ func take_damage(amount):
 		return
 	health = health - amount
 	print("Health:",health)
+	flash_red()
+	get_parent().shake()
+	if not $HurtSound.playing:
+		$HurtSound.play()
 	if health <= 0:
 		get_parent().game_over()
 
@@ -61,3 +66,9 @@ func jump():
 	jumping = false
 	await get_tree().create_timer(0.5).timeout
 	can_jump = true
+
+
+func flash_red():
+	$Sprite2D.modulate = Color(1, 0, 0)
+	var tween = create_tween()
+	tween.tween_property($Sprite2D, "modulate", Color(1, 1, 1), 0.2)

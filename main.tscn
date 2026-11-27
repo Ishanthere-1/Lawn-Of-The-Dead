@@ -6,9 +6,10 @@
 [ext_resource type="PackedScene" uid="uid://cpiye5ou71axh" path="res://coin.tscn" id="4_1bvp3"]
 [ext_resource type="AudioStream" uid="uid://cmbtewmopwjk3" path="res://Fahh-sound-effect.mp3" id="4_lquwl"]
 [ext_resource type="PackedScene" uid="uid://tbytbrbavchc" path="res://obstacle.tscn" id="6_7mycd"]
+[ext_resource type="Script" uid="uid://bjea34naj21wb" path="res://pause.gd" id="7_272bh"]
+[ext_resource type="AudioStream" uid="uid://cdf4honguepby" path="res://bg music.ogg" id="8_5vw27"]
 
 [node name="Main" type="Node2D" unique_id=1129205406]
-process_mode = 3
 script = ExtResource("1_1bvp3")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1933507779]
@@ -113,3 +114,32 @@ scale = Vector2(1, 10.2)
 [node name="wall4" parent="." unique_id=769930021 instance=ExtResource("6_7mycd")]
 position = Vector2(1184, 324)
 scale = Vector2(1, 10.2)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2123237301]
+anchor_mode = 0
+ignore_rotation = false
+
+[node name="PauseLayer" type="CanvasLayer" parent="." unique_id=1967950071]
+process_mode = 3
+script = ExtResource("7_272bh")
+
+[node name="ColorRect" type="ColorRect" parent="PauseLayer" unique_id=1257838238]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.9490196)
+
+[node name="Label" type="Label" parent="PauseLayer" unique_id=53351301]
+offset_left = 250.0
+offset_top = 250.0
+offset_right = 828.0
+offset_bottom = 305.0
+theme_override_font_sizes/font_size = 40
+text = "PAUSED. Press Esc to Resume."
+
+[node name="Music" type="AudioStreamPlayer2D" parent="." unique_id=1824053658]
+stream = ExtResource("8_5vw27")
+volume_db = -10.0
+autoplay = true

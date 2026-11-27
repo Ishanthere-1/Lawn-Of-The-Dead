@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cdf4honguepby"
+path="res://.godot/imported/bg music.ogg-fcea859e3e50d2f5a61f5026934b4b63.oggvorbisstr"
+
+[deps]
+
+source_file="res://bg music.ogg"
+dest_files=["res://.godot/imported/bg music.ogg-fcea859e3e50d2f5a61f5026934b4b63.oggvorbisstr"]
+
+[params]
+
+loop=true
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
