@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://juakv3ufwcmt"]
+
+[ext_resource type="Script" uid="uid://dceeqbiw6f38" path="res://bullet.gd" id="1_v7oki"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mq8aq"]
+radius = 6.0
+
+[node name="Bullet" type="Area2D" unique_id=847083317]
+script = ExtResource("1_v7oki")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1086641440]
+offset_left = -6.0
+offset_top = -6.0
+offset_right = 6.0
+offset_bottom = 6.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=257107564]
+shape = SubResource("CircleShape2D_mq8aq")

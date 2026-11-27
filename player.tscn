@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://dim0ct8oucgin"]
+
+[ext_resource type="Texture2D" uid="uid://c1fuiqurrulcs" path="res://kenney_tiny-town/Tiles/kenney_tiny-dungeon/Tiles/tile_0085.png" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://r4e8i3uf2s7r" path="res://player.gd" id="1_onrkg"]
+[ext_resource type="AudioStream" uid="uid://ds4plcvtnn6df" path="res://bulletsound.ogg" id="3_i3pqv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mq8aq"]
+size = Vector2(24, 32)
+
+[node name="player" type="CharacterBody2D" unique_id=2100852414]
+script = ExtResource("1_onrkg")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=732016040]
+texture_filter = 1
+position = Vector2(17.00003, 19)
+scale = Vector2(2.5624988, 3.1562495)
+texture = ExtResource("1_4flbx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1181285540]
+position = Vector2(18, 25)
+shape = SubResource("RectangleShape2D_mq8aq")
+
+[node name="Shootsound" type="AudioStreamPlayer2D" parent="." unique_id=586686537]
+stream = ExtResource("3_i3pqv")
