@@ -39,6 +39,7 @@ Day 3 -
 
 - Art: Kenney (kenney.nl), Tiny Town and Tiny Dungeon, CC0
 - FAAH sound - i don't remember from where i got that.
+- hurtsound - greyfroggames
 - Code and game design: Ishant Jain (ishanthere_1)
 
 This was my first no AI game and also while building this i learned godot and gdscript.
