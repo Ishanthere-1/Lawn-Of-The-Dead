@@ -14,9 +14,16 @@ func _physics_process(delta):
 
 func hit(other):
 	if other.is_in_group("zombies"):
+		if "hp" in other:
+			other.hp -= 1
+			if other.hp > 0:
+				queue_free()
+				return
 		get_tree().current_scene.get_node("ZombieDeathSound").play()
 		get_tree().current_scene.add_kill()
+		if randf() < 0.25:
+			get_tree().current_scene.drop_health(other.global_position)
 		other.queue_free()
 		queue_free()
 	elif other is StaticBody2D:
-			queue_free()
+		queue_free()

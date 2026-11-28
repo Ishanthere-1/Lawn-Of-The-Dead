@@ -1,6 +1,7 @@
 extends CharacterBody2D
 
 var speed = 100
+var hp = 1
 
 func _physics_process(delta):
 	var player = get_parent().get_node("player")

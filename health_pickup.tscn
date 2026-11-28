@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dsk514fwm2uhh"]
+
+[ext_resource type="Script" uid="uid://b7gisr1rthvp2" path="res://health_pickup.gd" id="1_01648"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mq8aq"]
+radius = 14.0
+
+[node name="HealthPickup" type="Area2D" unique_id=1844926736]
+script = ExtResource("1_01648")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=737785791]
+offset_left = -12.0
+offset_top = -12.0
+offset_right = 12.0
+offset_bottom = 12.0
+color = Color(0.2784314, 0.6745098, 0.21960784, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=119327297]
+shape = SubResource("CircleShape2D_mq8aq")
