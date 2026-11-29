@@ -75,6 +75,7 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 40
 text = "GAME OVER. Press esc to restart.
 "
+horizontal_alignment = 1
 
 [node name="KillLabel" type="Label" parent="CanvasLayer" unique_id=1116677136]
 offset_left = 1010.0
@@ -99,6 +100,17 @@ offset_right = 843.0
 offset_bottom = 405.0
 theme_override_font_sizes/font_size = 150
 text = "WAVE 2"
+
+[node name="BossWarning" type="Label" parent="CanvasLayer" unique_id=1706725229]
+modulate = Color(1, 1, 1, 0)
+offset_left = 350.0
+offset_top = 200.0
+offset_right = 865.0
+offset_bottom = 288.0
+theme_override_colors/font_color = Color(0.7529412, 0.22352941, 0.16862746, 1)
+theme_override_font_sizes/font_size = 64
+text = "BOSS INCOMING"
+horizontal_alignment = 1
 
 [node name="Obstacle" parent="." unique_id=1076315791 instance=ExtResource("6_7mycd")]
 position = Vector2(332, 441)

@@ -16,6 +16,8 @@ func hit(other):
 	if other.is_in_group("zombies"):
 		if "hp" in other:
 			other.hp -= 1
+			if other.has_node("HpBar"):
+				other.get_node("HpBar").value = other.hp
 			if other.hp > 0:
 				queue_free()
 				return

@@ -1,16 +1,18 @@
 [gd_scene format=3 uid="uid://tbytbrbavchc"]
 
+[ext_resource type="Script" uid="uid://da8m14e0r64lr" path="res://obstacle.gd" id="1_aubd6"]
+[ext_resource type="Texture2D" uid="uid://d17poyhui20hq" path="res://kenney_tiny-town/Tiles/kenney_tiny-dungeon/Tiles/tile_0065.png" id="1_sl1jc"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mq8aq"]
 size = Vector2(64, 64)
 
 [node name="Obstacle" type="StaticBody2D" unique_id=1076315791]
-
-[node name="ColorRect" type="ColorRect" parent="." unique_id=549413782]
-offset_left = -32.0
-offset_top = -32.0
-offset_right = 32.0
-offset_bottom = 32.0
-color = Color(0.5713153, 0.20213601, 7.2196127e-07, 1)
+script = ExtResource("1_aubd6")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=173156252]
 shape = SubResource("RectangleShape2D_mq8aq")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=533056369]
+texture_filter = 1
+scale = Vector2(4, 4)
+texture = ExtResource("1_sl1jc")

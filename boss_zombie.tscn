@@ -3,11 +3,28 @@
 [ext_resource type="Script" uid="uid://cv3a6tf3soidj" path="res://zombie.gd" id="1_yklq1"]
 [ext_resource type="Texture2D" uid="uid://bjp44j0i7eq3y" path="res://kenney_tiny-town/Tiles/kenney_tiny-dungeon/Tiles/tile_0111.png" id="2_jrq14"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jrq14"]
+bg_color = Color(0.101960786, 0.101960786, 0.101960786, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yklq1"]
+bg_color = Color(0.7529412, 0.22352941, 0.16862746, 1)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mq8aq"]
 
 [node name="Zombie" type="CharacterBody2D" unique_id=824314470]
 scale = Vector2(3, 3)
 script = ExtResource("1_yklq1")
+
+[node name="HpBar" type="ProgressBar" parent="." unique_id=1227783939]
+offset_left = -15.0
+offset_top = -20.0
+offset_right = 15.0
+offset_bottom = -16.0
+theme_override_styles/background = SubResource("StyleBoxFlat_jrq14")
+theme_override_styles/fill = SubResource("StyleBoxFlat_yklq1")
+max_value = 10.0
+value = 10.0
+show_percentage = false
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=293377973]
 modulate = Color(1, 0.2509804, 0.2509804, 1)

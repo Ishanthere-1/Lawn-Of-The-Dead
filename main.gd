@@ -36,6 +36,7 @@ var dead = false
 
 func game_over():
 	dead = true
+	$CanvasLayer/GameOverLabel.text = "GAMEOVER\nWAVES survived:" + str(wave) + "\nKills:" + str(kills) + "\nPress Esc to restart"
 	$CanvasLayer/GameOverLabel.visible = true
 	get_tree().paused = true
 
@@ -79,6 +80,7 @@ func _on_wave_timer_timeout():
 	$CanvasLayer/WaveLabel.text = "Wave" + str(wave)
 	$Timer.wait_time = max(0.3, 1.5 - wave * 0.15)
 	if wave % 3 == 0:
+		boss_warning()
 		spawn_boss()
 	flash_wave()
 
@@ -95,3 +97,9 @@ func flash_wave():
 	l.modulate.a = 1
 	var tween = create_tween()
 	tween.tween_property(l,"modulate:a",0.0,1.5)
+
+func boss_warning():
+	var l = $CanvasLayer/BossWarning
+	l.modulate.a = 1
+	var tween = create_tween()
+	tween.tween_property(l,"modulate:a",0.0,2.0)

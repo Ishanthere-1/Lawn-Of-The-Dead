@@ -22,6 +22,7 @@ func _physics_process(delta):
 	direction = direction.limit_length(1)
 	velocity = direction * speed
 	move_and_slide()
+	$Sprite2D.flip_h = get_global_mouse_position().x < global_position.x
 
 func take_damage(amount):
 	if health <= 0 or jumping:
