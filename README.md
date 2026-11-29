@@ -1,8 +1,8 @@
 # Lawn of the Dead
 
-A top-down zombie survival game made in Godot 4. Survive the lawn, shoot zombies, collect coins and beat your best score.
+A top-down zombie survival game made in Godot 4. Survive the lawn, shoot zombies, collect coins, beat the Boss zombie and beat your best score.
 
-Made for Hack Club Taiyaki with a lot of <3 
+Made for Hack Club Taiyaki with lots of <3 
 
 ## How to play
 
@@ -36,7 +36,7 @@ Zombies spawn constantly and chase you. Shoot them before they drain your health
 Day 1 - On the first day I made a player that can move, zombies which chases the player while dealing damage, a timer that spawns zombies and coins, a coin pickup with a counter, coin and health label, and the GAME OVER screen.
 Day 2 - On the second day I made a main menu with a start button, a gun that kills zombies, shoot sound and zombie hit sound, kill counter and saved best score, obstacles and edge walls, new easier controls, 4looping background music, pause menu, and this repo :)
 Day 3 - On the 3rd day I fixed some bugs regarding bullet, I made harder waves in game, flashes for wave, Fast red zombie, boss zombie, new start screen, health pickups, and new background colour.
-
+Day 4 - On the 4rth day i made some real obstacles, Boss warning, player flips toward the mouse, boss hpbar, and gameover screen showing details. 
 ## Credits
 
 - Art - Kenney (kenney.nl), Tiny Town and Tiny Dungeon
