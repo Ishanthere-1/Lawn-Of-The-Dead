@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bqucwntx2ohgu"]
+
+[ext_resource type="Script" uid="uid://bxgea0ox55sor" path="res://explosion.gd" id="1_q7epf"]
+
+[node name="CPUParticles2D" type="CPUParticles2D" unique_id=1304097970]
+emitting = false
+amount = 12
+lifetime = 0.4
+one_shot = true
+explosiveness = 1.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 60.0
+initial_velocity_max = 120.0
+scale_amount_min = 3.0
+scale_amount_max = 3.0
+color = Color(0.70584273, 0, 0.06831085, 1)
+script = ExtResource("1_q7epf")

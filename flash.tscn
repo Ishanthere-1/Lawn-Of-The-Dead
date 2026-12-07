@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cbrol1shtqopk"]
+
+[ext_resource type="Script" uid="uid://vt4eocrtmqew" path="res://flash.gd" id="1_tn7t4"]
+
+[node name="ColorRect" type="ColorRect" unique_id=1557580317]
+offset_right = 12.0
+offset_bottom = 12.0
+color = Color(0.85207576, 0.9300936, 3.080368e-06, 1)
+script = ExtResource("1_tn7t4")

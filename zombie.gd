@@ -11,7 +11,7 @@ func _physics_process(delta):
 	for i in get_slide_collision_count():
 		var hit = get_slide_collision(i).get_collider()
 		if hit.name == "player":
-			hit.take_damage(1)
+			hit.take_damage(5)
 
 func _ready():
 	add_to_group("zombies")

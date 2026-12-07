@@ -7,22 +7,33 @@ var fast_zombie_scene = preload("res://fast_zombie.tscn")
 var health_scene = preload("res://health_pickup.tscn")
 var wave = 1
 var boss_scene = preload("res://boss_zombie.tscn")
+var tank_zombie_scene = preload("res://tank_zombie.tscn")
+var exploder_zombie_scene = preload("res://exploder_zombie.tscn")
+var spitter_zombie_scene = preload("res://spitter_zombie.tscn")
+var best_wave = 0
 
 
 func _ready():
 	$Timer.timeout.connect(spawn_zombie)
-	$Timer.timeout.connect(spawn_coin)
+	$CoinTimer.timeout.connect(spawn_coin)
 	load_high_score()
 
 func spawn_zombie():
 	var z
-	if randf() < 0.3:
+	var r = randf()
+	if r < 0.25:
 		z = fast_zombie_scene.instantiate()
+	elif r < 0.4:
+		z = tank_zombie_scene.instantiate()
+	elif r < 0.55:
+		z = exploder_zombie_scene.instantiate()
+	elif r < 0.7:
+		z = spitter_zombie_scene.instantiate()
 	else:
 		z = zombie_scene.instantiate()
-	z.position = Vector2(randf_range(0,1100),randf_range(0,600))
+	z.position = Vector2(randf_range(0,1100), randf_range(0,600))
 	add_child(z)
-	
+
 func spawn_coin():
 	var c = coin_scene.instantiate()
 	c.position = Vector2(randf_range(0,1100),randf_range(0,600))
@@ -36,7 +47,10 @@ var dead = false
 
 func game_over():
 	dead = true
-	$CanvasLayer/GameOverLabel.text = "GAMEOVER\nWAVES survived:" + str(wave) + "\nKills:" + str(kills) + "\nPress Esc to restart"
+	if wave > best_wave:
+		best_wave = wave
+		save_high_score()
+	$CanvasLayer/GameOverLabel.text = "GAMEOVER\nWaves survived: " + str(wave) + "\nKills: " + str(kills) + "\nBest wave: " + str(best_wave) + "\nPress Esc to restart"
 	$CanvasLayer/GameOverLabel.visible = true
 	get_tree().paused = true
 
@@ -56,12 +70,15 @@ func add_kill():
 func load_high_score():
 	if FileAccess.file_exists("user://save.txt"):
 		var f = FileAccess.open("user://save.txt",FileAccess.READ)
-		high_score = int(f.get_as_text())
+		var parts = f.get_as_text().split(",")
+		high_score = int(parts[0])
+		if parts.size() > 1:
+			best_wave = int(parts[1])
 		$CanvasLayer/HighLabel.text = "Best:" + str(high_score)
 
 func save_high_score():
 	var f = FileAccess.open("user://save.txt", FileAccess.WRITE)
-	f.store_string(str(high_score))
+	f.store_string(str(high_score) + "," + str(best_wave))
 
 func shake():
 	var tween = create_tween()
@@ -78,11 +95,12 @@ func drop_health(pos):
 func _on_wave_timer_timeout():
 	wave += 1
 	$CanvasLayer/WaveLabel.text = "Wave" + str(wave)
-	$Timer.wait_time = max(0.3, 1.5 - wave * 0.15)
+	$Timer.wait_time = max(0.4, 2.2 - wave * 0.15)
 	if wave % 3 == 0:
 		boss_warning()
 		spawn_boss()
 	flash_wave()
+	open_shop()
 
 func spawn_boss():
 	var b = boss_scene.instantiate()
@@ -103,3 +121,11 @@ func boss_warning():
 	l.modulate.a = 1
 	var tween = create_tween()
 	tween.tween_property(l,"modulate:a",0.0,2.0)
+
+func open_shop():
+	get_tree().paused = true
+	$CanvasLayer/Shop.visible = true
+
+func close_shop():
+	$CanvasLayer/Shop.visible = false
+	get_tree().paused = false

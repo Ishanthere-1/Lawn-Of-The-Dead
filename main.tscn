@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://cpiye5ou71axh" path="res://coin.tscn" id="4_1bvp3"]
 [ext_resource type="AudioStream" uid="uid://cmbtewmopwjk3" path="res://Fahh-sound-effect.mp3" id="4_lquwl"]
 [ext_resource type="PackedScene" uid="uid://tbytbrbavchc" path="res://obstacle.tscn" id="6_7mycd"]
+[ext_resource type="Script" uid="uid://derk5id1g2fn" path="res://shop.gd" id="6_kek77"]
 [ext_resource type="Script" uid="uid://bjea34naj21wb" path="res://pause.gd" id="7_272bh"]
 [ext_resource type="AudioStream" uid="uid://cdf4honguepby" path="res://bg music.ogg" id="8_5vw27"]
 
@@ -29,7 +30,7 @@ position = Vector2(560, 310)
 stream = ExtResource("4_lquwl")
 
 [node name="Timer" type="Timer" parent="." unique_id=1323204788]
-wait_time = 2.0
+wait_time = 2.1999999999999997
 autostart = true
 
 [node name="Coin" parent="." unique_id=241633766 instance=ExtResource("4_1bvp3")]
@@ -112,6 +113,81 @@ theme_override_font_sizes/font_size = 64
 text = "BOSS INCOMING"
 horizontal_alignment = 1
 
+[node name="Shop" type="Panel" parent="CanvasLayer" unique_id=320232202]
+process_mode = 3
+visible = false
+offset_left = 330.0
+offset_top = 130.0
+offset_right = 830.0
+offset_bottom = 530.0
+script = ExtResource("6_kek77")
+
+[node name="Title" type="Label" parent="CanvasLayer/Shop" unique_id=793003316]
+layout_mode = 0
+offset_right = 267.0
+offset_bottom = 30.0
+theme_override_font_sizes/font_size = 28
+text = "WAVE CLEARED - Spend Your Coins"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DamageBtn" type="Button" parent="CanvasLayer/Shop" unique_id=1034670016]
+layout_mode = 0
+offset_left = 200.0
+offset_top = 58.0
+offset_right = 455.0
+offset_bottom = 100.0
+theme_override_font_sizes/font_size = 24
+text = "Damage +1 (10 Coins)"
+
+[node name="FireRateBtn" type="Button" parent="CanvasLayer/Shop" unique_id=1654840113]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 110.0
+offset_right = 332.0
+offset_bottom = 152.0
+theme_override_font_sizes/font_size = 24
+text = "Fire rate +20% (15 Coins)"
+
+[node name="SpeedBtn" type="Button" parent="CanvasLayer/Shop" unique_id=1392210009]
+layout_mode = 0
+offset_left = 208.0
+offset_top = 158.0
+offset_right = 473.0
+offset_bottom = 200.0
+theme_override_font_sizes/font_size = 24
+text = "Speed +15% (10 Coins)"
+
+[node name="MaxHpBtn" type="Button" parent="CanvasLayer/Shop" unique_id=1784173658]
+layout_mode = 0
+offset_left = 44.0
+offset_top = 210.0
+offset_right = 305.0
+offset_bottom = 252.0
+theme_override_font_sizes/font_size = 24
+text = "Max HP +25 (15 Coins)"
+
+[node name="ContinueBtn" type="Button" parent="CanvasLayer/Shop" unique_id=934496945]
+layout_mode = 0
+offset_left = 68.0
+offset_top = 275.0
+offset_right = 438.0
+offset_bottom = 359.0
+theme_override_font_sizes/font_size = 64
+text = "NEXT WAVE"
+
+[node name="ShotgunBtn" type="Button" parent="CanvasLayer/Shop" unique_id=342358648]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+text = "Shotgun (30 Coins)"
+
+[node name="RifleBtn" type="Button" parent="CanvasLayer/Shop" unique_id=1877713222]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+text = "Rifle (40 Coins)"
+
 [node name="Obstacle" parent="." unique_id=1076315791 instance=ExtResource("6_7mycd")]
 position = Vector2(332, 441)
 
@@ -122,13 +198,13 @@ position = Vector2(929, 521)
 position = Vector2(846, 204)
 
 [node name="Obstacle4" parent="." unique_id=653809845 instance=ExtResource("6_7mycd")]
-position = Vector2(512, 333)
+position = Vector2(292, 331)
 
 [node name="Obstacle5" parent="." unique_id=949895171 instance=ExtResource("6_7mycd")]
 position = Vector2(290, 74)
 
 [node name="wall1" parent="." unique_id=1234471717 instance=ExtResource("6_7mycd")]
-position = Vector2(576, -32)
+position = Vector2(578, -36)
 scale = Vector2(18, 1)
 
 [node name="wall2" parent="." unique_id=482290443 instance=ExtResource("6_7mycd")]
@@ -168,13 +244,35 @@ offset_bottom = 305.0
 theme_override_font_sizes/font_size = 40
 text = "PAUSED. Press Esc to Resume."
 
+[node name="VolumeSlider" type="HSlider" parent="PauseLayer" unique_id=1776268919]
+offset_left = 944.0
+offset_top = 6.0
+offset_right = 1132.0
+offset_bottom = 66.0
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="Label2" type="Label" parent="PauseLayer" unique_id=898041262]
+offset_left = 828.0
+offset_top = 12.0
+offset_right = 946.0
+offset_bottom = 105.0
+theme_override_font_sizes/font_size = 32
+text = "Volume
+"
+
 [node name="Music" type="AudioStreamPlayer2D" parent="." unique_id=1824053658]
 stream = ExtResource("8_5vw27")
 volume_db = -10.0
 autoplay = true
 
 [node name="WaveTimer" type="Timer" parent="." unique_id=1425818114]
-wait_time = 15.0
+wait_time = 25.0
+autostart = true
+
+[node name="CoinTimer" type="Timer" parent="." unique_id=1836402051]
+wait_time = 2.0
 autostart = true
 
 [connection signal="timeout" from="WaveTimer" to="." method="_on_wave_timer_timeout"]

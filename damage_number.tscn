@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bblv4ba5mk2xk"]
+
+[ext_resource type="Script" uid="uid://b7xspkmrenox0" path="res://damage_number.gd" id="1_jany0"]
+
+[node name="Label" type="Label" unique_id=59303478]
+offset_right = 40.0
+offset_bottom = 23.0
+script = ExtResource("1_jany0")

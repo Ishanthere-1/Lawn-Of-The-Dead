@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://ccg06770quv3k"]
+
+[ext_resource type="Script" uid="uid://gvbgn2700177" path="res://spitter_zombie.gd" id="1_7fg6w"]
+[ext_resource type="Texture2D" uid="uid://bjp44j0i7eq3y" path="res://kenney_tiny-town/Tiles/kenney_tiny-dungeon/Tiles/tile_0111.png" id="2_vtfce"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mq8aq"]
+
+[node name="Zombie" type="CharacterBody2D" unique_id=824314470]
+modulate = Color(0.4583038, 0.00016662866, 0.4660191, 1)
+script = ExtResource("1_7fg6w")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=293377973]
+position = Vector2(9, 9)
+scale = Vector2(3.75, 3.25)
+texture = ExtResource("2_vtfce")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1245707945]
+texture_filter = 1
+position = Vector2(8, 8)
+shape = SubResource("RectangleShape2D_mq8aq")
