@@ -1,5 +1,4 @@
-For seeing how the game works, see this please:- Screen Recording 2026-11-29 225432.mp4
-Sorry, you may need to download it.
+
 # Lawn of the Dead
 
 A top-down zombie survival game made in Godot 4. Survive the lawn, shoot zombies, collect coins, beat the Boss zombie and beat your best score. Enjoy the shop too.
